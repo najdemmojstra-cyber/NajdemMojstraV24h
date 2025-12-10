@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Najdem Mojstra v 24h | Hitro • Zanesljivo • Preverjeno</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://img.icons8.com/color/96/000000/maintenance.png">
+    <style>
+        /* GLOBALNI STILI */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary-blue: #1E3A8A;
+            --accent-orange: #F59E0B;
+            --light-blue: #3B82F6;
+            --dark-gray: #374151;
+            --light-gray: #F3F4F6;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            color: var(--dark-gray);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* GUMBI */
+        .btn {
+            display: inline-block;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            margin: 5px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-orange);
+            color: var(--white);
+        }
+        
+        .btn-secondary {
+            background-color: var(--primary-blue);
+            color: var(--white);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+        
+        /* ZAGLAVJE */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+        
+        .logo-text span {
+            color: var(--accent-orange);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--accent-orange);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-blue);
+            cursor: pointer;
+        }
+        
+        /* GLAVNI DEL */
+        .hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.9), rgba(30, 58, 138, 0.8));
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 180px 0 100px;
+            margin-top: 70px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* SEKCIJE */
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--dark-gray);
+            max-width: 700px;
+            margin: 0 auto 50px;
+            font-size: 18px;
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        /* KAKO DELUJE */
+        .how-it-works {
+            background-color: var(--light-gray);
+        }
+        
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .step {
+            flex: 1;
+            min-width: 250px;
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        
+        .step:hover {
+            transform: translateY(-10px);
+        }
+        
+        .step-number {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+        
+        .step-title {
+            font-size: 20px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        /* STORITVE */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border-top: 5px solid var(--accent-orange);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            background-color: var(--light-blue);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .service-title {
+            font-size: 22px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+        
+        .service-list {
+            list-style-type: none;
+            margin-top: 15px;
+        }
+        
+        .service-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* ZAKAJ IZBRATI NAS */
+        .why-us {
+            background-color: var(--light-gray);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .feature-icon {
+            background-color: var(--accent-orange);
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        /* POVABILO K AKCIJI */
+        .cta {
+            background: linear-gradient(to right, var(--primary-blue), var(--light-blue));
+            color: var(--white);
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .cta-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        
+        .cta-subtitle {
+            font-size: 18px;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        
+        /* OBRAZCI */
+        .form-section {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-title {
+            font-size: 28px;
+            color: var(--primary-blue);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-orange);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* ZA MOJSTRE */
+        .for-masters {
+            background-color: var(--light-gray);
+        }
+        
+        .master-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .benefit-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        
+        .benefit-icon {
+            font-size: 40px;
+            color: var(--accent-orange);
+            margin-bottom: 20px;
+        }
+        
+        /* CENIK */
+        .pricing-table {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 2px solid #e5e7eb;
+        }
+        
+        .pricing-card.featured {
+            border-color: var(--accent-orange);
+            transform: scale(1.05);
+        }
+        
+        .pricing-title {
+            font-size: 22px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        .pricing-price {
+            font-size: 36px;
+            color: var(--accent-orange);
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-features {
+            list-style-type: none;
+            margin-bottom: 30px;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        /* KONTAKT */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .contact-card {
+            text-align: center;
+            padding: 30px;
+            background-color: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-icon {
+            font-size: 40px;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+        
+        /* NOGA */
+        footer {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .footer-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+        
+        .footer-links {
+            list-style-type: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-orange);
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icons a {
+            color: var(--white);
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-orange);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        /* MOBILNA PRIJAZNOST */
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background-color: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: var(--shadow);
+                text-align: center;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+                padding: 0 10px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .section-subtitle {
+                font-size: 16px;
+                padding: 0 10px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                padding: 0 10px;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+            
+            .steps-container,
+            .services-grid,
+            .features-grid,
+            .master-benefits,
+            .pricing-table,
+            .contact-info,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-section {
+                padding: 20px;
+            }
+        }
+        
+        /* ANIMACIJE */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        /* DODATNI STILI */
+        .text-center {
+            text-align: center;
+        }
+        
+        .mt-20 { margin-top: 20px; }
+        .mt-30 { margin-top: 30px; }
+        .mt-40 { margin-top: 40px; }
+        .mb-20 { margin-bottom: 20px; }
+        .mb-30 { margin-bottom: 30px; }
+        .mb-40 { margin-bottom: 40px; }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .checkbox-group input {
+            margin-right: 10px;
+        }
+        
+        .success-message {
+            background-color: #10B981;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .error-message {
+            background-color: #EF4444;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- ZAGLAVJE -->
+    <header>
+        <div class="container header-container">
+            <a href="#domov" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-tools"></i>
+                </div>
+                <div class="logo-text">Najdem<span>Mojstra</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav>
+                <ul id="mainMenu">
+                    <li><a href="#domov">Domov</a></li>
+                    <li><a href="#storitve">Storitve</a></li>
+                    <li><a href="#za-mojstre">Za mojstre</a></li>
+                    <li><a href="#kako-deluje">Kako deluje</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- GLAVNI DEL -->
+    <section class="hero" id="domov">
+        <div class="container">
+            <h1 class="fade-in">Najdemo vam mojstra v 24 urah!</h1>
+            <p class="hero-subtitle fade-in">Povezujemo vas z zanesljivimi in preverjenimi izvajalci po vsej Sloveniji. Brezplačno za stranke, pošteno za mojstre.</p>
+            
+            <div class="hero-buttons fade-in">
+                <a href="#povprasevanje" class="btn btn-primary">ODDAJTE POVPRAŠEVANJE</a>
+                <a href="#za-mojstre" class="btn btn-secondary">POSTANITE MOJSTER</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- KAKO DELUJE -->
+    <section class="section-padding how-it-works" id="kako-deluje">
+        <div class="container">
+            <h2 class="section-title">Kako deluje?</h2>
+            <p class="section-subtitle">Preprost postopek od povpraševanja do opravljenega dela</p>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Oddajte povpraševanje</h3>
+                    <p>Izpolnite preprost obrazec s podatki o tem, kaj potrebujete, kje in kdaj.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Najdemo mojstra</h3>
+                    <p>Iščemo med preverjenimi izvajalci v vaši regiji in poiščemo najprimernejšega.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Mojster vas kontaktira</h3>
+                    <p>V 24 urah vas izbrani mojster pokliče ali pošlje ponudbo po e-pošti.</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Delo je opravljeno</h3>
+                    <p>Vi plačate mojstru, mojster nam poravna provizijo. Enostavno in pregledno.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORITVE -->
+    <section class="section-padding" id="storitve">
+        <div class="container">
+            <h2 class="section-title">Naše storitve</h2>
+            <p class="section-subtitle">Povezujemo vas z izvajalci za vse vrste hišnih in gradbenih del</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-faucet"></i>
+                    </div>
+                    <h3 class="service-title">Vodovodne storitve</h3>
+                    <p>Popravila in montaže vseh vodovodnih sistemov.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Menjava pipe in ventilov</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Odmaševanje odtokov</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Montaža tuš kabin</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Popravila bojlerjev</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="service-title">Električne storitve</h3>
+                    <p>Vsa popravila in inštalacije električnih sistemov.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Montaža stikal in vtičnic</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Popravila električne napeljave</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Inštalacije v novogradnjah</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Montaža luči in razsvetljave</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="service-title">Montaže in popravila</h3>
+                    <p>Montaža pohištva in vseh hišnih elementov.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Montaža pohištva (IKEA, itd.)</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Montaža TV nosilcev</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Sestavljanje kuhinj</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Montaža vrat in oken</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3 class="service-title">Adaptacije in obnove</h3>
+                    <p>Celovite prenove stanovanj in hiš.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Beljenje in pleskanje</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Polaganje keramike</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Suhomontaža (knauf)</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Tlakovanje</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck-moving"></i>
+                    </div>
+                    <h3 class="service-title">Selitve in prevozi</h3>
+                    <p>Organizirane selitve in prevozi pohištva.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Selitve stanovanj</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Prevoz pohištva</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Razstavljanje in sestavljanje</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Odvoz starega pohištva</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3 class="service-title">Hišna popravila</h3>
+                    <p>Vsa manjša popravila v gospodinjstvu.</p>
+                    <ul class="service-list">
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Popravila ključavnic</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Urejanje oken</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Manjša orodna dela</li>
+                        <li><i class="fas fa-check" style="color: #10B981; margin-right: 8px;"></i> Vsa ostala popravila</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZAKAJ IZBRATI NAS -->
+    <section class="section-padding why-us">
+        <div class="container">
+            <h2 class="section-title">Zakaj izbrati nas?</h2>
+            <p class="section-subtitle">Razlogi, zakaj so stotine strank in mojstrov že zaupalo nam</p>
+            
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div>
+                        <h3>Preverjeni mojstri</h3>
+                        <p>Vsak mojster je ročno preverjen. Preverimo reference, dokumentacijo in prejšnje stranke.</p>
+                    </div>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div>
+                        <h3>Hiter odziv</h3>
+                        <p>Povprečni odzivni čas je 4 ure. Večina mojstrov kontaktira stranko še isti dan.</p>
+                    </div>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-euro-sign"></i>
+                    </div>
+                    <div>
+                        <h3>Brezplačno za stranke</h3>
+                        <p>Oddaja povpraševanja je popolnoma brezplačna. Provizijo plača mojster, ne vi.</p>
+                    </div>
+                </div>
+                
+                <div class="feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div>
+                        <h3>Varna transakcija</h3>
+                        <p>Vse komunikacije in transakcije so varno zaščitene. Vaši podatki so varovani.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POVABILO K AKCIJI -->
+    <section class="cta">
+        <div class="container">
+            <h2 class="cta-title">Potrebujete mojstra?</h2>
+            <p class="cta-subtitle">Povežemo vas z najprimernejšim izvajalcem v vaši regiji. Hitro, enostavno in brezplačno.</p>
+            <a href="#povprasevanje" class="btn btn-primary" style="background-color: var(--white); color: var(--primary-blue);">ODDAJTE POVPRAŠEVANJE ZDAJ</a>
+        </div>
+    </section>
+
+    <!-- ZA MOJSTRE -->
+    <section class="section-padding for-masters" id="za-mojstre">
+        <div class="container">
+            <h2 class="section-title">Za mojstre</h2>
+            <p class="section-subtitle">Pridružite se naši mreži preverjenih izvajalcev in dobivajte nove stranke</p>
+            
+            <div class="master-benefits">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <h3>Prejemajte stranke</h3>
+                    <p>Dobivajte preverjene stranke v vaši regiji. Brez iskanja, oglaševanja in marketinških stroškov.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Polnite urnik</h3>
+                    <p>Več strank pomeni polnejši urnik in večji zaslužek. Odločate se sami, katere posle sprejmete.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Pošten model</h3>
+                    <p>Plačate samo, ko dobite stranko in opravite delo. Ni mesečnih naročnin ali skritih stroškov.</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-40">
+                <h3 class="section-title">Provizijski model</h3>
+                
+                <div class="pricing-table mt-30">
+                    <div class="pricing-card">
+                        <h4 class="pricing-title">Manjša popravila</h4>
+                        <div class="pricing-price">10-15%</div>
+                        <ul class="pricing-features">
+                            <li>Do 300€ vrednost</li>
+                            <li>Hitri odziv</li>
+                            <li>Enostavno obračunavanje</li>
+                        </ul>
+                        <a href="#prijava-mojster" class="btn btn-primary">Prijavite se</a>
+                    </div>
+                    
+                    <div class="pricing-card featured">
+                        <h4 class="pricing-title">Standardne storitve</h4>
+                        <div class="pricing-price">15%</div>
+                        <ul class="pricing-features">
+                            <li>300€ - 1.000€ vrednost</li>
+                            <li>Prioritetni prikaz</li>
+                            <li>Več strank na mesec</li>
+                        </ul>
+                        <a href="#prijava-mojster" class="btn btn-primary">Prijavite se</a>
+                    </div>
+                    
+                    <div class="pricing-card">
+                        <h4 class="pricing-title">Večji projekti</h4>
+                        <div class="pricing-price">10-12%</div>
+                        <ul class="pricing-features">
+                            <li>Nad 1.000€ vrednost</li>
+                            <li>Dolgoročno sodelovanje</li>
+                            <li>Osebni posrednik</li>
+                        </ul>
+                        <a href="#prijava-mojster" class="btn btn-primary">Prijavite se</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POVPRAŠEVANJE -->
+    <section class="section-padding" id="povprasevanje">
+        <div class="container">
+            <h2 class="section-title">Oddajte povpraševanje</h2>
+            <p class="section-subtitle">Izpolnite obrazec in v 24 urah vas bo kontaktiral mojster</p>
+            
+            <div class="form-section">
+                <h3 class="form-title">Povpraševanje za mojstra</h3>
+                
+                <div id="successMessage" class="success-message">
+                    Hvala za vaše povpraševanje! Kontaktirali vas bomo v 24 urah.
+                </div>
+                
+                <div id="errorMessage" class="error-message">
+                </div>
+                
+                <form id="inquiryForm">
+                    <div class="form-group">
+                        <label for="name">Ime in priimek *</label>
+                        <input type="text" id="name" class="form-control" required placeholder="Vpišite vaše ime in priimek">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Telefonska številka *</label>
+                        <input type="tel" id="phone" class="form-control" required placeholder="041 123 456">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">E-poštni naslov</label>
+                        <input type="email" id="email" class="form-control" placeholder="ime.priimek@email.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="location">Kraj/naslov izvedbe *</label>
+                        <input type="text" id="location" class="form-control" required placeholder="Kje potrebujete mojstra?">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">Vrsta storitve *</label>
+                        <select id="service" class="form-control" required>
+                            <option value="">Izberite storitev...</option>
+                            <option value="vodovod">Vodovodne storitve</option>
+                            <option value="elektrika">Električne storitve</option>
+                            <option value="montaze">Montaže in popravila</option>
+                            <option value="adaptacije">Adaptacije in obnove</option>
+                            <option value="selitve">Selitve in prevozi</option>
+                            <option value="drugi">Hišna popravila</option>
+                            <option value="drugo">Drugo</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Opis težave/želje *</label>
+                        <textarea id="description" class="form-control" rows="4" required placeholder="Podrobno opišite, kaj potrebujete..."></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="urgency">Kako hitro potrebujete mojstra? *</label>
+                        <select id="urgency" class="form-control" required>
+                            <option value="">Izberite...</option>
+                            <option value="takoj">Danes/takoj</option>
+                            <option value="24h">V 24 urah</option>
+                            <option value="3dni">V 3 dneh</option>
+                            <option value="teden">V enem tednu</option>
+                            <option value="flexibilno">Ni nujno</option>
+                        </select>
+                    </div>
+                    
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="privacy" required>
+                        <label for="privacy">Strinjam se s pogoji uporabe in obdelavo osebnih podatkov *</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">POŠLJI POVPRAŠEVANJE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section class="section-padding" id="kontakt">
+        <div class="container">
+            <h2 class="section-title">Kontaktirajte nas</h2>
+            <p class="section-subtitle">Imate vprašanja? Pišite ali pokličite, z veseljem vam bomo pomagali.</p>
+            
+            <div class="contact-info">
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Telefon</h3>
+                    <p>Dostopni smo vsak dan od 8:00 do 20:00</p>
+                    <p style="font-size: 20px; font-weight: 600; color: var(--primary-blue); margin-top: 10px;">070 XXX XXX</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>E-pošta</h3>
+                    <p>Odgovorimo v 24 urah</p>
+                    <p style="font-size: 18px; color: var(--primary-blue); margin-top: 10px;">info@najdemmojstra24h.com</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Lokacija</h3>
+                    <p>Delujemo po vsej Sloveniji</p>
+                    <p style="margin-top: 10px;">Vsi mojstri so lokalni izvajalci v vaši regiji</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOGA -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">Najdem Mojstra v 24h</div>
+                    <p style="color: rgba(255, 255, 255, 0.8); margin-bottom: 20px;">Povezujemo stranke z zanesljivimi mojstri po vsej Sloveniji.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Hitri linki</h4>
+                    <ul class="footer-links">
+                        <li><a href="#domov">Domov</a></li>
+                        <li><a href="#storitve">Storitve</a></li>
+                        <li><a href="#za-mojstre">Za mojstre</a></li>
+                        <li><a href="#kako-deluje">Kako deluje</a></li>
+                        <li><a href="#kontakt">Kontakt</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Storitve</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Vodovodne storitve</a></li>
+                        <li><a href="#">Električne storitve</a></li>
+                        <li><a href="#">Montaže in popravila</a></li>
+                        <li><a href="#">Adaptacije</a></li>
+                        <li><a href="#">Selitve</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Pravno</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Pogoji uporabe</a></li>
+                        <li><a href="#">Politika zasebnosti</a></li>
+                        <li><a href="#">Pogodba za mojstre</a></li>
+                        <li><a href="#">Pogosta vprašanja</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 Najdem Mojstra v 24h. Vse pravice pridržane.</p>
+                <p style="margin-top: 10px; font-size: 13px;">Stran je namenjena informativnim namenom. Podatki so okvirni.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // MOBILNI MENU
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mainMenu');
+            menu.classList.toggle('active');
+            this.innerHTML = menu.classList.contains('active') ? 
+                '<i class="fas fa-times"></i>' : 
+                '<i class="fas fa-bars"></i>';
+        });
+
+        // OBRAZEC ZA POVPRAŠEVANJE
+        document.getElementById('inquiryForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Preveri obvezna polja
+            const requiredFields = ['name', 'phone', 'location', 'service', 'description', 'urgency'];
+            let isValid = true;
+            
+            requiredFields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                if (!field.value.trim()) {
+                    isValid = false;
+                    field.style.borderColor = '#EF4444';
+                } else {
+                    field.style.borderColor = '#ddd';
+                }
+            });
+            
+            const privacyCheck = document.getElementById('privacy');
+            if (!privacyCheck.checked) {
+                isValid = false;
+                privacyCheck.parentElement.style.color = '#EF4444';
+            } else {
+                privacyCheck.parentElement.style.color = '';
+            }
+            
+            if (!isValid) {
+                errorMessage.style.display = 'block';
+                successMessage.style.display = 'none';
+                
+                // Skrij error sporočilo po 5 sekundah
+                setTimeout(() => {
+                    errorMessage.style.display = 'none';
+                }, 5000);
+                return;
+            }
+            
+            // Simulacija pošiljanja (v praksi bi tu bil AJAX klic)
+            successMessage.style.display = 'block';
+            errorMessage.style.display = 'none';
+            
+            // Reset obrazca
+            this.reset();
+            
+            // Skrij success sporočilo po 5 sekundah
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+            
+            // Scroll na vrh obrazca
+            document.getElementById('povprasevanje').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // SMOOTH SCROLL ZA NAVIGACIJO
+        document.querySelectorAll('nav a, .logo').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        // Zapri mobilni menu če je odprt
+                        const menu = document.getElementById('mainMenu');
+                        const menuBtn = document.getElementById('mobileMenuBtn');
+                        if (menu.classList.contains('active')) {
+                            menu.classList.remove('active');
+                            menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        }
+                        
+                        // Scroll na element
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // SPREMENI BARVO HEADERJA PRI SCROLLU
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+            } else {
+                header.style.boxShadow = '0 4px 6px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // OSNOVNA VALIDACIJA TELEFONSKIH ŠTEVILK
+        document.getElementById('phone').addEventListener('input', function() {
+            const phoneValue = this.value.replace(/\D/g, '');
+            if (phoneValue.length > 0) {
+                this.value = phoneValue.replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
+            }
+        });
+
+        // ANIMACIJA PRI SCROLLU
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Opazuj vse sekcije
+        document.querySelectorAll('.step, .service-card, .feature, .benefit-card, .pricing-card, .contact-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // INICIALIZACIJA
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Stran Najdem Mojstra v 24h je naložena!');
+        });
+    </script>
+</body>
+</html>
